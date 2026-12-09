@@ -213,7 +213,7 @@ footer .org{font:800 16px/1.6 var(--round)}
 {
   /* ▼ Googleフォームができたら、ここに2つのURLを入れるだけで申し込みボタンと埋め込みが動きます */
   const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfYMv52gpvXUrTTZ9vlSbE9zxbabl1aD0rR5WtyDtjtrT50ow/viewform';        // 例：https://docs.google.com/forms/d/e/xxxx/viewform
-  const FORM_EMBED_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfYMv52gpvXUrTTZ9vlSbE9zxbabl1aD0rR5WtyDtjtrT50ow/viewform?embedded=true';  // 例：https://docs.google.com/forms/d/e/xxxx/viewform?embedded=true
+  const FORM_EMBED_URL = '';  // ページに直接フォームを出すときだけ入れる（2026-12-09 ボタンと二重になるので外した）。例：…/viewform?embedded=true
 
   const link = document.getElementById('formLink');
   const pending = document.getElementById('formPending');
