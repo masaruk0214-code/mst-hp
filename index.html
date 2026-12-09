@@ -54,6 +54,14 @@
   .section-sub{ color:var(--muted); font-size:18px; max-width:620px; margin:0 0 48px; }
   @media (max-width:768px){ h2.section-title{ font-size:26px; } }
 
+
+  /* ---------- お知らせ帯（ドローン工作教室・教室が終わったら外す） ---------- */
+  .notice{ display:block; background:#ffd84a; color:var(--navy); text-decoration:none; text-align:center; padding:10px max(16px,env(safe-area-inset-left,0px)); font-weight:700; font-size:15px; line-height:1.5; }
+  .notice b{ font-weight:900; }
+  .notice span{ display:inline-block; margin-left:8px; background:var(--navy); color:#fff; border-radius:999px; padding:2px 12px; font-size:13px; }
+  .notice:hover span{ background:var(--indigo); }
+  .notice:focus-visible{ outline:3px solid var(--navy); outline-offset:-3px; }
+
   /* ---------- Header ---------- */
   header{
     position:sticky; top:0; z-index:50;
@@ -239,6 +247,9 @@
 </style>
 </head>
 <body>
+
+<!-- お知らせ帯：ドローン工作教室（2027/1/24開催）。教室が終わったらこのaタグごと削除 -->
+<a class="notice" href="drone-workshop.html"><b>小学生向け ドローン工作教室</b>　2027年1月24日（日）参加者募集中！<span>くわしく見る →</span></a>
 
 <header>
   <div class="nav">
