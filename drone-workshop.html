@@ -72,7 +72,8 @@ header .btn{margin-left:auto;min-height:44px;padding:8px 20px;font-size:15px;box
 /* photos */
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 .ph{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:var(--r);overflow:hidden;background:var(--sky2)}
-.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.ph img,.ph video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover}
+.ph-note{margin:10px 0 0;font-size:12px;color:#667;text-align:right}
 .ph figcaption{z-index:2}
 .ph .ph-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--deep);font:800 15px/1.5 var(--round);border:3px dashed var(--sky);border-radius:var(--r);padding:10px}
 .ph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700}
@@ -155,15 +156,16 @@ footer .org{font:800 16px/1.6 var(--round)}
   </div>
 </section>
 
-<!-- ===== 写真（あとで差し替え） ===== -->
+<!-- ===== 写真・動画（教室後に本番の写真へ差し替え可） ===== -->
 <section class="white" aria-label="教室のようす" id="photos">
   <div class="wrap">
     <h2>教室のようす</h2>
     <div class="photos">
-      <figure class="ph" style="margin:0"><img src="images/drone-workshop/workshop-1.jpg" alt="ドローンを組み立てる子どもたち" onerror="this.remove()"><div class="ph-empty">写真を準備中です</div><figcaption>組み立て</figcaption></figure>
-      <figure class="ph" style="margin:0"><img src="images/drone-workshop/workshop-2.jpg" alt="ドローンの部品" onerror="this.remove()"><div class="ph-empty">写真を準備中です</div><figcaption>使う部品</figcaption></figure>
-      <figure class="ph" style="margin:0"><img src="images/drone-workshop/workshop-3.jpg" alt="室内でドローンを飛ばすようす" onerror="this.remove()"><div class="ph-empty">写真を準備中です</div><figcaption>室内で飛行</figcaption></figure>
+      <figure class="ph" style="margin:0"><video src="images/drone-workshop/workshop-fly.mp4" poster="images/drone-workshop/workshop-fly-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ドローンを操縦して輪をくぐらせる男の子"></video><figcaption>輪くぐりに挑戦！</figcaption></figure>
+      <figure class="ph" style="margin:0"><img src="images/drone-workshop/workshop-1.jpg" alt="お母さんと男の子がいっしょにドローンを組み立てるようす" onerror="this.remove()"><div class="ph-empty">写真を準備中です</div><figcaption>親子でいっしょに組み立て</figcaption></figure>
+      <figure class="ph" style="margin:0"><img src="images/drone-workshop/workshop-3.jpg" alt="組み立てたドローンを操縦する男の子" onerror="this.remove()"><div class="ph-empty">写真を準備中です</div><figcaption>自分で操縦</figcaption></figure>
     </div>
+    <p class="ph-note">※写真・動画は事前に行った体験会のようすです。</p>
   </div>
 </section>
 
@@ -228,7 +230,7 @@ footer .org{font:800 16px/1.6 var(--round)}
   const photos = document.getElementById('photos');
   const imgs = [...photos.querySelectorAll('img')];
   let left = imgs.length;
-  const check = () => { photos.hidden = !photos.querySelector('img'); };
+  const check = () => { photos.hidden = !photos.querySelector('img,video'); };
   imgs.forEach(im => {
     if (im.complete) { if (!im.naturalWidth) im.remove(); if (--left === 0) check(); }
     else { const done = () => { if (--left === 0) check(); }; im.addEventListener('load', done); im.addEventListener('error', done); }
